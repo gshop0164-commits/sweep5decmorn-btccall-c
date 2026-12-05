@@ -44,6 +44,10 @@ function main(): void {
     `of yesterday's $${usd(snapshot.prevLow)}-$${usd(snapshot.prevHigh)} ` +
     `flush; chop, then $${usd(nextTest)}.`;
 
+  // Gate: the bounty requires a single line of 1-160 characters.
+  if (call.includes("\n") || call.length < 1) {
+    throw new Error("Call must be a single non-empty line");
+  }
   if (call.length > 160) {
     throw new Error(
       `Call is ${call.length} chars, over the 160 cap: ${call}`,
